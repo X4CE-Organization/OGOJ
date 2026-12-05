@@ -8,6 +8,7 @@ import { cacheGet, cacheSet, onlineCount } from '../lib/redis.js';
 import { AVAILABLE_LANGUAGE_IDS, LANGUAGES } from '../judge/languages.js';
 import { config } from '../config.js';
 import { judgeStats } from '../judge/index.js';
+import { DEFAULT_HOME_NOTICE, LEGACY_DEFAULT_HOME_NOTICE } from '../settings/registry.js';
 
 export async function registerPublicRoutes(app: FastifyInstance): Promise<void> {
   app.get('/api/settings', async () => ({
@@ -90,10 +91,15 @@ export async function registerPublicRoutes(app: FastifyInstance): Promise<void> 
     );
     const problemIds = recentProblems.map((p) => p.id);
     const tagMap = await tagRows(problemIds);
+    const siteName = str('site_name', 'OGOJ');
+    const configuredNotice = str('home_notice', '');
+    const noticeTemplate = configuredNotice === LEGACY_DEFAULT_HOME_NOTICE
+      ? DEFAULT_HOME_NOTICE
+      : configuredNotice;
 
     const payload: Record<string, any> = {
       modules,
-      notice: str('home_notice', ''),
+      notice: noticeTemplate.replaceAll('{site_name}', siteName),
       carousel,
       announcements,
       stats,

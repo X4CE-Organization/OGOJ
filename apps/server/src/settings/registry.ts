@@ -41,6 +41,14 @@ export interface SettingGroup {
   icon: string;
 }
 
+/** Shared homepage copy: `{site_name}` is replaced when public home data is built. */
+export const DEFAULT_HOME_NOTICE =
+  '欢迎来到 {site_name}！做完一道题即可获得积分，积分可在商店兑换创建比赛、出题等特权。';
+
+/** Stored by older installs before the default copy followed the site name. */
+export const LEGACY_DEFAULT_HOME_NOTICE =
+  '欢迎来到 OGOJ！做完一道题即可获得积分，积分可在商店兑换创建比赛、出题等特权。';
+
 export const SETTING_GROUPS: SettingGroup[] = [
   {
     key: 'site',
@@ -473,8 +481,9 @@ export const SETTINGS: SettingField[] = [
     key: 'home_notice',
     label: '首页顶部公告条',
     type: 'text',
-    default: '欢迎来到 OGOJ！做完一道题即可获得积分，积分可在商店兑换创建比赛、出题等特权。',
+    default: DEFAULT_HOME_NOTICE,
     group: 'appearance',
+    description: '支持 {site_name} 占位符，会替换为当前站点名称',
     public: true,
   },
   {
