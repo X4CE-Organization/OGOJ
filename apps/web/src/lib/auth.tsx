@@ -38,6 +38,7 @@ export interface SiteSettings {
   site_name?: string;
   site_full_name?: string;
   site_description?: string;
+  site_keywords?: string;
   site_logo?: string;
   site_favicon?: string;
   github_url?: string;
@@ -193,9 +194,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       document.documentElement.style.setProperty('--ogoj-primary', color);
       document.documentElement.style.setProperty('--ogoj-primary-soft', shade(color, 0.78));
     }
-    const name = String(meta.settings.site_name ?? 'OGOJ');
-    const full = String(meta.settings.site_full_name ?? 'Oganesson Online Judge');
-    document.title = `${name} - ${full}`;
+    const name = String(meta.settings.site_name ?? '本站');
+    const full = String(meta.settings.site_full_name ?? '').trim();
+    document.title = full ? `${name} - ${full}` : name;
+    const description = String(meta.settings.site_description ?? '');
+    document.querySelector<HTMLMetaElement>('meta[name="description"]')?.setAttribute('content', description);
+    document
+      .querySelector<HTMLMetaElement>('meta[name="keywords"]')
+      ?.setAttribute('content', String(meta.settings.site_keywords ?? ''));
+    document
+      .querySelector<HTMLMetaElement>('meta[name="apple-mobile-web-app-title"]')
+      ?.setAttribute('content', name);
+    document
+      .querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+      ?.setAttribute('content', String(meta.settings.theme_color ?? '#0ea5e9'));
     const favicon = String(meta.settings.site_favicon ?? '');
     if (favicon) {
       let link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');

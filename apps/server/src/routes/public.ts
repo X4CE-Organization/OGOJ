@@ -16,6 +16,43 @@ export async function registerPublicRoutes(app: FastifyInstance): Promise<void> 
     groups: undefined,
   }));
 
+  // The manifest lives behind an API route so an installed PWA follows the
+  // current site name/icon instead of keeping the project's original branding.
+  app.get('/api/site.webmanifest', async (_request, reply) => {
+    const settings = publicSettings();
+    const siteName = String(settings.site_name ?? 'OGOJ');
+    const siteFullName = String(settings.site_full_name ?? '') || siteName;
+    const description = String(settings.site_description ?? '');
+    const favicon = String(settings.site_favicon ?? settings.site_logo ?? '');
+    const themeColor = String(settings.theme_color ?? '#0ea5e9');
+    const icons: { src: string; sizes: string; type?: string; purpose?: string }[] = [
+      { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+      { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+      { src: '/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+      { src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' },
+    ];
+    if (favicon) icons.unshift({ src: favicon, sizes: 'any' });
+    reply.header('Cache-Control', 'no-cache, must-revalidate');
+    return reply.type('application/manifest+json').send({
+      name: siteFullName === siteName ? siteName : `${siteName} · ${siteFullName}`,
+      short_name: siteName,
+      description,
+      lang: 'zh-CN',
+      start_url: '/',
+      scope: '/',
+      display: 'standalone',
+      background_color: '#f8fafc',
+      theme_color: themeColor,
+      icons,
+      shortcuts: [
+        { name: '题库', url: '/problems' },
+        { name: '比赛', url: '/contests' },
+        { name: '排行榜', url: '/rank' },
+        { name: '动态', url: '/moments' },
+      ],
+    });
+  });
+
   app.get('/api/meta', async () => {
     const enabled = settingJson<string[]>('enabled_languages', ['cpp']);
     return {

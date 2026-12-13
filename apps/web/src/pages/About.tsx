@@ -26,7 +26,7 @@ export default function About() {
           <dl className="mt-4 space-y-1 text-sm">
             <div className="flex justify-between">
               <dt className="text-slate-500">站点名称</dt>
-              <dd>{String(settings.site_name ?? 'OGOJ')}</dd>
+              <dd>{String(settings.site_name ?? '本站')}</dd>
             </div>
             <div className="flex justify-between">
               <dt className="text-slate-500">开源协议</dt>

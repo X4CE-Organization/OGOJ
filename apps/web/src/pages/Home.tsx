@@ -151,7 +151,7 @@ function HomeInner({
       ) : settings.home_hero_image ? (
         <img
           src={String(settings.home_hero_image)}
-          alt={String(settings.site_name ?? 'OGOJ')}
+          alt={String(settings.site_name ?? '本站')}
           className="max-h-72 w-full rounded-xl border border-slate-200 object-cover dark:border-slate-800"
         />
       ) : null}
@@ -283,7 +283,7 @@ function HomeInner({
         <div className="space-y-5">
           {!user && (
             <div className="card p-4">
-              <h2 className="text-sm font-semibold">欢迎来到 {String(settings.site_name ?? 'OGOJ')}</h2>
+              <h2 className="text-sm font-semibold">欢迎来到 {String(settings.site_name ?? '本站')}</h2>
               <p className="mt-1 text-xs text-slate-500">
                 注册后即可提交代码、参加比赛、发布题解。通过题目还能获得积分兑换商店特权。
               </p>

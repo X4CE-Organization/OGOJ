@@ -398,7 +398,7 @@ export default function ProblemEditor() {
                   className="input"
                   value={form.provider}
                   onChange={(e) => setForm({ ...form, provider: e.target.value })}
-                  placeholder="例如：OGOJ 原创"
+                  placeholder="例如：本站原创"
                 />
               </Field>
               <Field label="时间限制 (ms)">

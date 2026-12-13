@@ -1,6 +1,10 @@
 import { all, run, tx } from '../db/index.js';
 import {
+  DEFAULT_ABOUT_PAGE,
+  DEFAULT_SITE_DESCRIPTION,
   defaultSettings,
+  LEGACY_DEFAULT_ABOUT_PAGE,
+  LEGACY_DEFAULT_SITE_DESCRIPTION,
   parseSetting,
   PUBLIC_SETTING_KEYS,
   SETTING_MAP,
@@ -85,6 +89,27 @@ export function publicSettings(): Record<string, unknown> {
     const field = SETTING_MAP[key];
     if (!field || field.secret) continue;
     out[key] = typedSetting(key);
+  }
+
+  // Legal/about copy and site metadata may contain site-name placeholders. Keep
+  // custom copy intact, but transparently migrate the old built-in defaults so
+  // renaming a site never leaves stale branding in the public UI.
+  if (out.site_description === LEGACY_DEFAULT_SITE_DESCRIPTION) out.site_description = DEFAULT_SITE_DESCRIPTION;
+  if (out.about_page === LEGACY_DEFAULT_ABOUT_PAGE) out.about_page = DEFAULT_ABOUT_PAGE;
+
+  const siteName = String(out.site_name ?? 'OGOJ').trim() || 'OGOJ';
+  const hasCustomFullName = Boolean(rawSetting('site_full_name'));
+  let siteFullName = String(out.site_full_name ?? '').trim();
+  // Existing installs only stored site_name when it was renamed. In that case
+  // the built-in project full name must not leak into a differently named site.
+  if (!hasCustomFullName && siteName !== 'OGOJ') siteFullName = siteName;
+  siteFullName = siteFullName.replaceAll('{site_name}', siteName);
+  out.site_full_name = siteFullName;
+
+  const replaceTokens = (value: string) =>
+    value.replaceAll('{site_name}', siteName).replaceAll('{site_full_name}', siteFullName);
+  for (const [key, value] of Object.entries(out)) {
+    if (key !== 'site_name' && typeof value === 'string') out[key] = replaceTokens(value);
   }
   return out;
 }

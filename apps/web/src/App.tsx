@@ -94,11 +94,11 @@ function RequireAdmin({ children }: { children: JSX.Element }) {
 }
 
 export default function App() {
-  const { loading } = useAuth();
+  const { loading, settings } = useAuth();
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center">
-        <Loading label="正在加载 OGOJ…" />
+        <Loading label={`正在加载 ${String(settings.site_name ?? '本站')}…`} />
       </div>
     );
   }

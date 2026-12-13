@@ -158,7 +158,7 @@ export async function registerOAuthRoutes(app: FastifyInstance): Promise<void> {
 
     if (!user) {
       if (!bool('oauth_auto_register', true)) {
-        return frontendRedirect(reply, { error: '该第三方账号尚未绑定 OGOJ 账号，请联系管理员' });
+        return frontendRedirect(reply, { error: `该第三方账号尚未绑定 ${str('site_name', '本站')} 账号，请联系管理员` });
       }
       const role = str('oauth_default_role', 'user') === 'admin' ? 'admin' : 'user';
       const candidate = await safeUsername(

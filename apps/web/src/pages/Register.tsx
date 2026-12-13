@@ -138,7 +138,7 @@ export default function Register() {
       <div className="text-center">
         <h1 className="text-2xl font-bold text-primary">
           <Link to="/" title="返回首页" className="transition hover:opacity-75">
-            注册 {String(settings.site_name ?? 'OGOJ')}
+            注册 {String(settings.site_name ?? '本站')}
           </Link>
         </h1>
         <p className="mt-1 text-sm text-slate-500">注册即表示同意本站用户协议</p>

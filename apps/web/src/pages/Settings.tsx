@@ -407,7 +407,7 @@ export default function SettingsPage() {
         <Section title="第三方账号绑定">
           <div className="space-y-3 p-4">
             <p className="text-xs text-slate-500">
-              绑定后可以直接使用第三方账号登录 OGOJ，无需输入密码。
+              绑定后可以直接使用第三方账号登录 {String(settings.site_name ?? '本站')}，无需输入密码。
             </p>
             <ul className="divide-y divide-slate-100 dark:divide-slate-800">
               {bindings.providers.map((provider) => {

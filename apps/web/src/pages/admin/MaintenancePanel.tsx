@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Database, Download, Eraser, ExternalLink, Megaphone, Upload } from 'lucide-react';
 import { api } from '../../lib/api';
+import { useAuth } from '../../lib/auth';
 import { formatBytes, formatTime } from '../../lib/format';
 import { EmptyState, Field, Loading, Section } from '../../components/ui';
 import { useToast } from '../../components/Toast';
 
 export default function MaintenancePanel() {
+  const { settings } = useAuth();
   const [sms, setSms] = useState<any>(null);
   const [smsPhone, setSmsPhone] = useState('');
   const [smsResult, setSmsResult] = useState('');
@@ -141,7 +143,7 @@ export default function MaintenancePanel() {
               打开 pgAdmin
             </button>
             <p className="text-xs text-slate-400">
-              新标签页会自动验证当前 OGOJ 超级管理员身份并登录 pgAdmin，无需手工输入账号密码。
+              新标签页会自动验证当前 {String(settings.site_name ?? '本站')} 超级管理员身份并登录 pgAdmin，无需手工输入账号密码。
             </p>
           </div>
         </Section>

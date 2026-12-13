@@ -1,6 +1,6 @@
 {
-  "name": "OGOJ · Oganesson Online Judge",
-  "short_name": "OGOJ",
+  "name": "在线评测系统",
+  "short_name": "OJ",
   "description": "开源的在线评测系统：题库、比赛、训练、动态、讨论、文章、商店",
   "lang": "zh-CN",
   "start_url": "/",

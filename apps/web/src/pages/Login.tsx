@@ -148,7 +148,7 @@ export default function Login() {
       <div className="text-center">
         <h1 className="text-2xl font-bold text-primary">
           <Link to="/" title="返回首页" className="transition hover:opacity-75">
-            {String(settings.site_name ?? 'OGOJ')}
+            {String(settings.site_name ?? '本站')}
           </Link>
         </h1>
         <p className="mt-1 text-sm text-slate-500">登录以提交代码、参加比赛</p>

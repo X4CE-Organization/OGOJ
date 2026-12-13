@@ -85,7 +85,7 @@ export async function registerMailRoutes(app: FastifyInstance): Promise<void> {
         skipThrottle: true,
         content: {
           title: '找回密码',
-          intro: '你正在重置 OGOJ 账号密码，请在页面上输入下面的验证码：',
+          intro: `你正在重置 ${siteName()} 账号密码，请在页面上输入下面的验证码：`,
           code,
           footnote: '如果这不是你本人的操作，忽略本邮件即可，你的密码不会改变。',
         },
@@ -181,7 +181,7 @@ export async function registerMailRoutes(app: FastifyInstance): Promise<void> {
       skipThrottle: true,
       content: {
         title: 'SMTP 配置成功',
-        intro: '如果你收到了这封邮件，说明 OGOJ 的邮件服务已经可以正常发信了。',
+        intro: `如果你收到了这封邮件，说明 ${siteName()} 的邮件服务已经可以正常发信了。`,
         lines: [`发信时间：${new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })}`],
         footnote: '本邮件由控制面板的「发送测试邮件」触发。',
       },

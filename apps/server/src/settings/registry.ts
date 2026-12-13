@@ -49,6 +49,14 @@ export const DEFAULT_HOME_NOTICE =
 export const LEGACY_DEFAULT_HOME_NOTICE =
   '欢迎来到 OGOJ！做完一道题即可获得积分，积分可在商店兑换创建比赛、出题等特权。';
 
+/** Defaults containing `{site_name}` / `{site_full_name}` are expanded before public settings are sent. */
+export const DEFAULT_SITE_DESCRIPTION = '{site_name} 是一个开放、自由、功能完整的在线评测系统。';
+export const LEGACY_DEFAULT_SITE_DESCRIPTION = 'OGOJ 是一个开放、自由、功能完整的在线评测系统。';
+export const DEFAULT_ABOUT_PAGE =
+  '## 关于 {site_name}\n\n{site_name} 是一个完全开源的在线评测系统。';
+export const LEGACY_DEFAULT_ABOUT_PAGE =
+  '## 关于 OGOJ\n\nOGOJ（Oganesson Online Judge）是一个完全开源的在线评测系统。';
+
 export const SETTING_GROUPS: SettingGroup[] = [
   {
     key: 'site',
@@ -307,7 +315,7 @@ export const SETTINGS: SettingField[] = [
     type: 'string',
     default: 'OGOJ',
     group: 'site',
-    description: '显示在左上角与浏览器标题中的名称，例如 OGOJ',
+    description: '显示在左上角与浏览器标题中的站点名称',
     public: true,
   },
   {
@@ -323,16 +331,19 @@ export const SETTINGS: SettingField[] = [
     key: 'site_description',
     label: '站点简介',
     type: 'text',
-    default: 'OGOJ 是一个开放、自由、功能完整的在线评测系统。',
+    default: DEFAULT_SITE_DESCRIPTION,
     group: 'site',
+    description: '支持 {site_name} 占位符，会替换为当前站点名称',
     public: true,
   },
   {
     key: 'site_keywords',
     label: 'SEO 关键词',
     type: 'string',
-    default: 'OGOJ,在线评测,Online Judge,Oganesson',
+    default: '{site_name},在线评测,Online Judge',
     group: 'site',
+    description: '支持 {site_name} 占位符',
+    public: true,
   },
   {
     key: 'site_logo',
@@ -375,7 +386,7 @@ export const SETTINGS: SettingField[] = [
     type: 'string',
     default: 'https://github.com/x4ce-organization/OGOJ',
     group: 'site',
-    description: '左上角 OGOJ 文字点击后跳转的地址',
+    description: '点击左上角站点名称或 Logo 后跳转的地址',
     public: true,
   },
   {
@@ -1711,8 +1722,9 @@ export const SETTINGS: SettingField[] = [
     key: 'about_page',
     label: '关于页面内容',
     type: 'text',
-    default: '## 关于 OGOJ\n\nOGOJ（Oganesson Online Judge）是一个完全开源的在线评测系统。',
+    default: DEFAULT_ABOUT_PAGE,
     group: 'legal',
+    description: '支持 {site_name} 与 {site_full_name} 占位符',
     public: true,
   },
   {
@@ -2015,7 +2027,7 @@ const ticketFields: SettingField[] = [
     label: '工单分类',
     type: 'json',
     default:
-      '[{"value":"bug","label":"站点故障 / Bug","description":"页面报错、功能异常、评测机问题"},{"value":"problem","label":"题目问题","description":"题面错误、数据有误、缺少题解"},{"value":"account","label":"账号问题","description":"登录异常、密码、封禁申诉、改名"},{"value":"contest","label":"比赛相关","description":"比赛时间、权限、成绩申诉"},{"value":"report","label":"举报违规","description":"抄袭、恶意提交、违规内容"},{"value":"suggestion","label":"功能建议","description":"希望 OGOJ 增加的功能"},{"value":"other","label":"其它","description":"不属于以上分类的问题"}]',
+      '[{"value":"bug","label":"站点故障 / Bug","description":"页面报错、功能异常、评测机问题"},{"value":"problem","label":"题目问题","description":"题面错误、数据有误、缺少题解"},{"value":"account","label":"账号问题","description":"登录异常、密码、封禁申诉、改名"},{"value":"contest","label":"比赛相关","description":"比赛时间、权限、成绩申诉"},{"value":"report","label":"举报违规","description":"抄袭、恶意提交、违规内容"},{"value":"suggestion","label":"功能建议","description":"希望本站增加的功能"},{"value":"other","label":"其它","description":"不属于以上分类的问题"}]',
     group: 'ticket',
     public: true,
   },
@@ -2307,7 +2319,7 @@ const smsFields: SettingField[] = [
       { value: 'custom', label: '自定义 HTTP 网关' },
     ],
   },
-  { key: 'sms_sign_name', label: '短信签名', type: 'string', default: '', group: 'sms', placeholder: '例如：OGOJ' },
+  { key: 'sms_sign_name', label: '短信签名', type: 'string', default: '', group: 'sms', placeholder: '例如：站点简称' },
   {
     key: 'sms_template_code',
     label: '短信模板（阿里云 TemplateCode / 腾讯云 TemplateId）',

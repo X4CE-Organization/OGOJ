@@ -76,7 +76,7 @@ function Header() {
   const toast = useToast();
   const menuRef = useRef<HTMLDivElement>(null);
 
-  const siteName = String(settings.site_name ?? 'OGOJ');
+  const siteName = String(settings.site_name ?? '本站');
   const githubUrl = String(settings.github_url ?? GITHUB_FALLBACK) || GITHUB_FALLBACK;
   const logo = String(settings.site_logo ?? '');
 
