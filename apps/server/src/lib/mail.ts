@@ -36,6 +36,15 @@ export function siteName(): string {
   return str('site_name', 'OGOJ') || 'OGOJ';
 }
 
+function senderDisplayName(): string {
+  const configured = str('mail_from_name', '').trim();
+  const currentSiteName = siteName();
+  // Older deployments stored the project's short name here. Treat that stale
+  // default as unset so renaming the site also updates the email sender name.
+  if (configured && !(configured.toLowerCase() === 'ogoj' && currentSiteName !== 'OGOJ')) return configured;
+  return currentSiteName;
+}
+
 function getTransporter(): Transporter {
   const key = fingerprint();
   if (cache && cache.fingerprint === key) return cache.transporter;
@@ -68,7 +77,7 @@ export function resetMailTransport(): void {
 
 export function mailFrom(): string {
   const from = str('smtp_from', '').trim() || str('smtp_user', '').trim();
-  const name = str('mail_from_name', '').trim() || siteName();
+  const name = senderDisplayName();
   if (!from) return '';
   return name ? `"${name.replace(/"/g, '')}" <${from}>` : from;
 }

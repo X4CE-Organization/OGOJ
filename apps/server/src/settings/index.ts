@@ -98,6 +98,13 @@ export function publicSettings(): Record<string, unknown> {
   if (out.about_page === LEGACY_DEFAULT_ABOUT_PAGE) out.about_page = DEFAULT_ABOUT_PAGE;
 
   const siteName = String(out.site_name ?? 'OGOJ').trim() || 'OGOJ';
+  if (siteName !== 'OGOJ') {
+    const keywords = String(out.site_keywords ?? '')
+      .split(',')
+      .map((item) => item.trim())
+      .filter((item) => item && item !== 'Oganesson' && item !== 'OGOJ');
+    out.site_keywords = [...new Set([siteName, ...keywords])].join(',');
+  }
   const hasCustomFullName = Boolean(rawSetting('site_full_name'));
   let siteFullName = String(out.site_full_name ?? '').trim();
   // Existing installs only stored site_name when it was renamed. In that case
