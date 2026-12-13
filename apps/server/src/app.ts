@@ -111,6 +111,8 @@ export async function buildApp(): Promise<FastifyInstance> {
     if (bool('maintenance_mode', false) && request.url.startsWith('/api')) {
       const isAdmin = request.user && ['admin', 'superadmin'].includes(request.user.role);
       const allowed =
+        request.url === '/api/health' ||
+        request.url === '/api/site.webmanifest' ||
         request.url.startsWith('/api/auth/') ||
         request.url.startsWith('/api/settings') ||
         request.url.startsWith('/api/meta') ||
